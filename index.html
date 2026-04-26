@@ -1,0 +1,943 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Thans Clinic — Your Health, Our Priority</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://code.iconify.design/iconify-icon/1.0.7/iconify-icon.min.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        primary: {
+                            50: '#eff6ff',
+                            100: '#dbeafe',
+                            200: '#bfdbfe',
+                            300: '#93c5fd',
+                            400: '#60a5fa',
+                            500: '#3b82f6',
+                            600: '#2563eb',
+                            700: '#1d4ed8',
+                            800: '#1e40af',
+                        },
+                        accent: {
+                            50: '#ecfdf5',
+                            100: '#d1fae5',
+                            400: '#34d399',
+                            500: '#10b981',
+                            600: '#059669',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Smooth scrolling */
+        html {
+            scroll-behavior: smooth;
+        }
+
+        /* Custom scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f1f5f9;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #93c5fd;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #3b82f6;
+        }
+
+        /* Pulse animation for WhatsApp button */
+        @keyframes gentle-pulse {
+            0%, 100% { box-shadow: 0 0 0 0 rgba(37, 211, 102, 0.4); }
+            50% { box-shadow: 0 0 0 12px rgba(37, 211, 102, 0); }
+        }
+        .whatsapp-pulse {
+            animation: gentle-pulse 2s ease-in-out infinite;
+        }
+
+        /* Fade-in on scroll */
+        .fade-up {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.7s ease-out, transform 0.7s ease-out;
+        }
+        .fade-up.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Hero gradient */
+        .hero-gradient {
+            background: linear-gradient(135deg, #eff6ff 0%, #ffffff 40%, #ecfdf5 100%);
+        }
+
+        /* Card hover lift */
+        .card-lift {
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        .card-lift:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 20px 40px -12px rgba(37, 99, 235, 0.15);
+        }
+
+        /* Nav background on scroll */
+        .nav-scrolled {
+            background: rgba(255, 255, 255, 0.95) !important;
+            backdrop-filter: blur(12px);
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+        }
+
+        /* Testimonial quote decoration */
+        .quote-mark::before {
+            content: '"';
+            position: absolute;
+            top: -10px;
+            left: 16px;
+            font-size: 5rem;
+            font-family: Georgia, serif;
+            color: #dbeafe;
+            line-height: 1;
+            pointer-events: none;
+        }
+
+        /* Mobile menu transition */
+        .mobile-menu {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s ease-out;
+        }
+        .mobile-menu.open {
+            max-height: 400px;
+        }
+    </style>
+</head>
+
+<body class="font-sans text-slate-700 bg-white antialiased">
+
+    <!-- ===== NAVBAR ===== -->
+    <nav id="navbar" class="fixed top-0 left-0 right-0 z-50 transition-all duration-300 bg-transparent">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6">
+            <div class="flex items-center justify-between h-16 sm:h-20">
+
+                <!-- Logo -->
+                <a href="#home" class="flex items-center gap-2 group">
+                    <div class="w-9 h-9 bg-primary-600 rounded-xl flex items-center justify-center shadow-md group-hover:scale-105 transition-transform">
+                        <iconify-icon icon="lucide:heart-pulse" class="text-white text-lg"></iconify-icon>
+                    </div>
+                    <span class="text-xl font-bold text-slate-800">Thans <span class="text-primary-600">Clinic</span></span>
+                </a>
+
+                <!-- Desktop Navigation -->
+                <div class="hidden md:flex items-center gap-8">
+                    <a href="#home" class="text-sm font-medium text-slate-600 hover:text-primary-600 transition-colors">Home</a>
+                    <a href="#about" class="text-sm font-medium text-slate-600 hover:text-primary-600 transition-colors">About</a>
+                    <a href="#services" class="text-sm font-medium text-slate-600 hover:text-primary-600 transition-colors">Services</a>
+                    <a href="#testimonials" class="text-sm font-medium text-slate-600 hover:text-primary-600 transition-colors">Reviews</a>
+                    <a href="#contact" class="text-sm font-medium text-slate-600 hover:text-primary-600 transition-colors">Contact</a>
+                    <a href="#appointment" class="inline-flex items-center gap-2 bg-primary-600 text-white text-sm font-semibold px-5 py-2.5 rounded-full hover:bg-primary-700 hover:-translate-y-0.5 transition-all shadow-md shadow-primary-600/20">
+                        <iconify-icon icon="lucide:calendar-check" class="text-base"></iconify-icon>
+                        Book Now
+                    </a>
+                </div>
+
+                <!-- Mobile Menu Button -->
+                <button id="menuBtn" class="md:hidden w-10 h-10 flex items-center justify-center rounded-xl hover:bg-slate-100 transition-colors" aria-label="Toggle menu">
+                    <iconify-icon icon="lucide:menu" class="text-2xl text-slate-700" id="menuIcon"></iconify-icon>
+                </button>
+            </div>
+
+            <!-- Mobile Menu -->
+            <div id="mobileMenu" class="mobile-menu md:hidden">
+                <div class="pb-4 pt-2 space-y-1 border-t border-slate-100">
+                    <a href="#home" class="mobile-link block px-4 py-3 rounded-xl text-sm font-medium text-slate-600 hover:bg-primary-50 hover:text-primary-600 transition-colors">Home</a>
+                    <a href="#about" class="mobile-link block px-4 py-3 rounded-xl text-sm font-medium text-slate-600 hover:bg-primary-50 hover:text-primary-600 transition-colors">About</a>
+                    <a href="#services" class="mobile-link block px-4 py-3 rounded-xl text-sm font-medium text-slate-600 hover:bg-primary-50 hover:text-primary-600 transition-colors">Services</a>
+                    <a href="#testimonials" class="mobile-link block px-4 py-3 rounded-xl text-sm font-medium text-slate-600 hover:bg-primary-50 hover:text-primary-600 transition-colors">Reviews</a>
+                    <a href="#contact" class="mobile-link block px-4 py-3 rounded-xl text-sm font-medium text-slate-600 hover:bg-primary-50 hover:text-primary-600 transition-colors">Contact</a>
+                    <a href="#appointment" class="block mx-4 mt-2 text-center bg-primary-600 text-white text-sm font-semibold px-5 py-3 rounded-full hover:bg-primary-700 transition-colors">
+                        Book Appointment
+                    </a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+
+    <!-- ===== HERO SECTION ===== -->
+    <section id="home" class="hero-gradient min-h-screen flex items-center pt-20">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 py-12 md:py-20">
+            <div class="grid lg:grid-cols-2 gap-10 lg:gap-16 items-center">
+
+                <!-- Left Content -->
+                <div class="order-2 lg:order-1 text-center lg:text-left">
+                    <!-- Badge -->
+                    <div class="inline-flex items-center gap-2 bg-white/80 border border-primary-100 text-primary-700 text-xs font-semibold px-4 py-2 rounded-full mb-6 shadow-sm">
+                        <iconify-icon icon="lucide:shield-check" class="text-sm"></iconify-icon>
+                        Trusted by 5000+ Patients
+                    </div>
+
+                    <h1 class="text-4xl sm:text-5xl lg:text-6xl font-bold text-slate-900 leading-tight tracking-tight">
+                        Your Health,<br>
+                        <span class="text-primary-600">Our Priority</span>
+                    </h1>
+
+                    <p class="mt-5 text-base sm:text-lg text-slate-500 max-w-lg mx-auto lg:mx-0 leading-relaxed">
+                        Experience compassionate, evidence-based healthcare at Thans Clinic. Dr. Thans brings over a decade of expertise to every consultation.
+                    </p>
+
+                    <!-- CTA Buttons -->
+                    <div class="mt-8 flex flex-col sm:flex-row gap-4 justify-center lg:justify-start">
+                        <a href="#appointment" class="inline-flex items-center justify-center gap-2 bg-primary-600 text-white font-semibold px-7 py-3.5 rounded-full hover:bg-primary-700 hover:-translate-y-0.5 transition-all shadow-lg shadow-primary-600/25 text-sm">
+                            <iconify-icon icon="lucide:calendar-plus" class="text-lg"></iconify-icon>
+                            Book Appointment
+                        </a>
+                        <a href="tel:+919876543210" class="inline-flex items-center justify-center gap-2 bg-white text-slate-700 font-semibold px-7 py-3.5 rounded-full border border-slate-200 hover:border-primary-200 hover:text-primary-600 hover:-translate-y-0.5 transition-all text-sm">
+                            <iconify-icon icon="lucide:phone" class="text-lg"></iconify-icon>
+                            Call Now
+                        </a>
+                    </div>
+
+                    <!-- Quick Stats -->
+                    <div class="mt-10 grid grid-cols-3 gap-4 max-w-sm mx-auto lg:mx-0">
+                        <div class="text-center lg:text-left">
+                            <div class="text-2xl font-bold text-slate-800">10+</div>
+                            <div class="text-xs text-slate-400 mt-1">Years Exp.</div>
+                        </div>
+                        <div class="text-center lg:text-left border-x border-slate-200">
+                            <div class="text-2xl font-bold text-slate-800">5000+</div>
+                            <div class="text-xs text-slate-400 mt-1">Patients</div>
+                        </div>
+                        <div class="text-center lg:text-left">
+                            <div class="text-2xl font-bold text-slate-800">4.9</div>
+                            <div class="text-xs text-slate-400 mt-1 flex items-center justify-center lg:justify-start gap-0.5">
+                                <iconify-icon icon="lucide:star" class="text-yellow-400 text-[10px]"></iconify-icon> Rating
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right: Doctor Image -->
+                <div class="order-1 lg:order-2 flex justify-center">
+                    <div class="relative">
+                        <!-- Decorative blobs -->
+                        <div class="absolute -top-6 -right-6 w-40 h-40 bg-primary-100 rounded-full opacity-50 blur-2xl"></div>
+                        <div class="absolute -bottom-6 -left-6 w-36 h-36 bg-accent-100 rounded-full opacity-50 blur-2xl"></div>
+
+                        <!-- Image container -->
+                        <div class="relative w-64 h-80 sm:w-72 sm:h-96 lg:w-80 lg:h-[28rem] rounded-3xl overflow-hidden border-4 border-white shadow-2xl shadow-primary-600/10">
+                            <img src="images/thans.jpg" alt="Dr. Thanveer" class="w-full h-full object-cover" loading="eager">
+                            <!-- Subtle overlay gradient -->
+                            <div class="absolute inset-0 bg-gradient-to-t from-primary-900/20 to-transparent"></div>
+                        </div>
+
+                        <!-- Floating badge -->
+                        <div class="absolute -bottom-4 -left-4 bg-white rounded-2xl shadow-xl shadow-slate-200/60 px-4 py-3 flex items-center gap-3 border border-slate-100">
+                            <div class="w-10 h-10 bg-accent-500 rounded-xl flex items-center justify-center">
+                                <iconify-icon icon="lucide:badge-check" class="text-white text-lg"></iconify-icon>
+                            </div>
+                            <div>
+                                <div class="text-xs font-semibold text-slate-800">Verified Doctor</div>
+                                <div class="text-[10px] text-slate-400">MBBS, MD Certified</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+    <!-- ===== ABOUT DOCTOR ===== -->
+    <section id="about" class="py-20 md:py-28 bg-white">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6">
+            <div class="grid lg:grid-cols-2 gap-12 lg:gap-20 items-center">
+
+                <!-- Image Side -->
+                <div class="fade-up">
+                    <div class="relative">
+                        <div class="absolute -inset-4 bg-primary-50 rounded-3xl"></div>
+                        <div class="relative rounded-3xl overflow-hidden shadow-xl">
+                            <img src="https://picsum.photos/seed/clinic-room/600/500.jpg" alt="Clinic Interior" class="w-full h-72 sm:h-96 object-cover" loading="lazy">
+                        </div>
+                        <!-- Experience badge -->
+                        <div class="absolute -bottom-6 -right-4 sm:right-6 bg-primary-600 text-white rounded-2xl p-5 shadow-xl shadow-primary-600/30 text-center">
+                            <div class="text-3xl font-bold">10+</div>
+                            <div class="text-xs font-medium text-primary-100 mt-1">Years of<br>Experience</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Content Side -->
+                <div class="fade-up">
+                    <div class="inline-flex items-center gap-2 text-primary-600 text-xs font-bold uppercase tracking-widest mb-4">
+                        <span class="w-8 h-px bg-primary-400"></span>
+                        About the Doctor
+                    </div>
+
+                    <h2 class="text-3xl sm:text-4xl font-bold text-slate-900 leading-tight tracking-tight">
+                        Meet Dr. Thanveer
+                    </h2>
+
+                    <div class="flex items-center gap-3 mt-4 mb-6">
+                        <span class="bg-primary-50 text-primary-700 text-xs font-semibold px-3 py-1.5 rounded-lg">MBBS</span>
+                        <span class="bg-primary-50 text-primary-700 text-xs font-semibold px-3 py-1.5 rounded-lg">MD</span>
+                        <span class="bg-accent-50 text-accent-600 text-xs font-semibold px-3 py-1.5 rounded-lg">General Medicine</span>
+                    </div>
+
+                    <p class="text-slate-500 leading-relaxed mb-4">
+                        Dr. Thanveer is a highly experienced general physician based in Chennai, dedicated to providing comprehensive and compassionate healthcare. With over 10 years of practice, he has earned the trust of thousands of patients through his patient-first approach.
+                    </p>
+                    <p class="text-slate-500 leading-relaxed mb-8">
+                        He specializes in managing chronic conditions like diabetes and hypertension, preventive health checkups, and acute illness care. Dr. Thanveer believes in clear communication — taking the time to explain diagnoses and treatment plans so every patient feels informed and confident.
+                    </p>
+
+                    <!-- Highlights -->
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <div class="flex items-start gap-3">
+                            <div class="w-8 h-8 bg-accent-50 rounded-lg flex items-center justify-center flex-shrink-0 mt-0.5">
+                                <iconify-icon icon="lucide:stethoscope" class="text-accent-600 text-sm"></iconify-icon>
+                            </div>
+                            <div>
+                                <div class="text-sm font-semibold text-slate-800">Expert Diagnosis</div>
+                                <div class="text-xs text-slate-400 mt-0.5">Accurate & thorough</div>
+                            </div>
+                        </div>
+                        <div class="flex items-start gap-3">
+                            <div class="w-8 h-8 bg-accent-50 rounded-lg flex items-center justify-center flex-shrink-0 mt-0.5">
+                                <iconify-icon icon="lucide:heart-handshake" class="text-accent-600 text-sm"></iconify-icon>
+                            </div>
+                            <div>
+                                <div class="text-sm font-semibold text-slate-800">Patient-Centric Care</div>
+                                <div class="text-xs text-slate-400 mt-0.5">Personalized treatment</div>
+                            </div>
+                        </div>
+                        <div class="flex items-start gap-3">
+                            <div class="w-8 h-8 bg-accent-50 rounded-lg flex items-center justify-center flex-shrink-0 mt-0.5">
+                                <iconify-icon icon="lucide:clock" class="text-accent-600 text-sm"></iconify-icon>
+                            </div>
+                            <div>
+                                <div class="text-sm font-semibold text-slate-800">Minimal Wait Time</div>
+                                <div class="text-xs text-slate-400 mt-0.5">Respects your schedule</div>
+                            </div>
+                        </div>
+                        <div class="flex items-start gap-3">
+                            <div class="w-8 h-8 bg-accent-50 rounded-lg flex items-center justify-center flex-shrink-0 mt-0.5">
+                                <iconify-icon icon="lucide:shield-check" class="text-accent-600 text-sm"></iconify-icon>
+                            </div>
+                            <div>
+                                <div class="text-sm font-semibold text-slate-800">Trusted & Verified</div>
+                                <div class="text-xs text-slate-400 mt-0.5">Certified professional</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+    <!-- ===== SERVICES SECTION ===== -->
+    <section id="services" class="py-20 md:py-28 bg-slate-50">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6">
+
+            <!-- Section Header -->
+            <div class="text-center max-w-2xl mx-auto mb-14 fade-up">
+                <div class="inline-flex items-center gap-2 text-primary-600 text-xs font-bold uppercase tracking-widest mb-4">
+                    <span class="w-8 h-px bg-primary-400"></span>
+                    What We Offer
+                    <span class="w-8 h-px bg-primary-400"></span>
+                </div>
+                <h2 class="text-3xl sm:text-4xl font-bold text-slate-900 tracking-tight">Our Services</h2>
+                <p class="mt-4 text-slate-500 leading-relaxed">Comprehensive healthcare services tailored to meet your individual needs with the highest standard of medical care.</p>
+            </div>
+
+            <!-- Service Cards -->
+            <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-8">
+
+                <!-- Card 1: General Consultation -->
+                <div class="fade-up card-lift bg-white rounded-2xl p-7 border border-slate-100 shadow-sm">
+                    <div class="w-14 h-14 bg-primary-50 rounded-2xl flex items-center justify-center mb-5">
+                        <iconify-icon icon="lucide:stethoscope" class="text-primary-600 text-2xl"></iconify-icon>
+                    </div>
+                    <h3 class="text-lg font-bold text-slate-800 mb-2">General Consultation</h3>
+                    <p class="text-sm text-slate-500 leading-relaxed mb-5">Comprehensive health evaluation for fever, cold, infections, allergies, and other common medical conditions with personalized treatment plans.</p>
+                    <div class="flex items-center gap-1 text-primary-600 text-sm font-semibold group cursor-pointer">
+                        Learn more
+                        <iconify-icon icon="lucide:arrow-right" class="text-base group-hover:translate-x-1 transition-transform"></iconify-icon>
+                    </div>
+                </div>
+
+                <!-- Card 2: Diabetes Care -->
+                <div class="fade-up card-lift bg-white rounded-2xl p-7 border border-slate-100 shadow-sm" style="transition-delay: 0.1s;">
+                    <div class="w-14 h-14 bg-accent-50 rounded-2xl flex items-center justify-center mb-5">
+                        <iconify-icon icon="lucide:droplets" class="text-accent-600 text-2xl"></iconify-icon>
+                    </div>
+                    <h3 class="text-lg font-bold text-slate-800 mb-2">Diabetes Care</h3>
+                    <p class="text-sm text-slate-500 leading-relaxed mb-5">Specialized management of Type 1 & Type 2 diabetes including blood sugar monitoring, diet guidance, medication, and lifestyle counseling.</p>
+                    <div class="flex items-center gap-1 text-accent-600 text-sm font-semibold group cursor-pointer">
+                        Learn more
+                        <iconify-icon icon="lucide:arrow-right" class="text-base group-hover:translate-x-1 transition-transform"></iconify-icon>
+                    </div>
+                </div>
+
+                <!-- Card 3: Health Checkups -->
+                <div class="fade-up card-lift bg-white rounded-2xl p-7 border border-slate-100 shadow-sm sm:col-span-2 lg:col-span-1" style="transition-delay: 0.2s;">
+                    <div class="w-14 h-14 bg-purple-50 rounded-2xl flex items-center justify-center mb-5">
+                        <iconify-icon icon="lucide:clipboard-check" class="text-purple-600 text-2xl"></iconify-icon>
+                    </div>
+                    <h3 class="text-lg font-bold text-slate-800 mb-2">Health Checkups</h3>
+                    <p class="text-sm text-slate-500 leading-relaxed mb-5">Preventive health screening packages including blood tests, BP monitoring, ECG, and full body checkups to catch issues early.</p>
+                    <div class="flex items-center gap-1 text-purple-600 text-sm font-semibold group cursor-pointer">
+                        Learn more
+                        <iconify-icon icon="lucide:arrow-right" class="text-base group-hover:translate-x-1 transition-transform"></iconify-icon>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Extra services row -->
+            <div class="grid sm:grid-cols-3 gap-4 mt-8 fade-up">
+                <div class="flex items-center gap-3 bg-white rounded-xl px-5 py-4 border border-slate-100 shadow-sm">
+                    <iconify-icon icon="lucide:activity" class="text-primary-500 text-xl flex-shrink-0"></iconify-icon>
+                    <span class="text-sm font-medium text-slate-700">Blood Pressure Management</span>
+                </div>
+                <div class="flex items-center gap-3 bg-white rounded-xl px-5 py-4 border border-slate-100 shadow-sm">
+                    <iconify-icon icon="lucide:pill" class="text-primary-500 text-xl flex-shrink-0"></iconify-icon>
+                    <span class="text-sm font-medium text-slate-700">Medication Review</span>
+                </div>
+                <div class="flex items-center gap-3 bg-white rounded-xl px-5 py-4 border border-slate-100 shadow-sm">
+                    <iconify-icon icon="lucide:syringe" class="text-primary-500 text-xl flex-shrink-0"></iconify-icon>
+                    <span class="text-sm font-medium text-slate-700">Vaccinations</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+    <!-- ===== APPOINTMENT SECTION ===== -->
+    <section id="appointment" class="py-20 md:py-28 bg-white">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6">
+            <div class="grid lg:grid-cols-2 gap-12 lg:gap-16">
+
+                <!-- Left Info -->
+                <div class="fade-up">
+                    <div class="inline-flex items-center gap-2 text-primary-600 text-xs font-bold uppercase tracking-widest mb-4">
+                        <span class="w-8 h-px bg-primary-400"></span>
+                        Book Your Visit
+                    </div>
+                    <h2 class="text-3xl sm:text-4xl font-bold text-slate-900 tracking-tight leading-tight">
+                        Schedule Your<br>Appointment Today
+                    </h2>
+                    <p class="mt-4 text-slate-500 leading-relaxed max-w-md">
+                        Booking an appointment is easy. Fill out the form or reach out via WhatsApp — we'll confirm your slot within minutes.
+                    </p>
+
+                    <!-- Clinic Info Cards -->
+                    <div class="mt-8 space-y-4">
+                        <div class="flex items-start gap-4 bg-slate-50 rounded-xl p-4">
+                            <div class="w-10 h-10 bg-primary-100 rounded-xl flex items-center justify-center flex-shrink-0">
+                                <iconify-icon icon="lucide:clock" class="text-primary-600"></iconify-icon>
+                            </div>
+                            <div>
+                                <div class="text-sm font-semibold text-slate-800">Clinic Hours</div>
+                                <div class="text-xs text-slate-400 mt-1">Mon – Sat: 9:00 AM – 1:00 PM</div>
+                                <div class="text-xs text-slate-400">Evening: 5:00 PM – 8:00 PM</div>
+                            </div>
+                        </div>
+                        <div class="flex items-start gap-4 bg-slate-50 rounded-xl p-4">
+                            <div class="w-10 h-10 bg-accent-100 rounded-xl flex items-center justify-center flex-shrink-0">
+                                <iconify-icon icon="lucide:calendar-check" class="text-accent-600"></iconify-icon>
+                            </div>
+                            <div>
+                                <div class="text-sm font-semibold text-slate-800">Same-Day Slots</div>
+                                <div class="text-xs text-slate-400 mt-1">Walk-ins welcome. Prior booking preferred for shorter wait times.</div>
+                            </div>
+                        </div>
+                        <div class="flex items-start gap-4 bg-slate-50 rounded-xl p-4">
+                            <div class="w-10 h-10 bg-purple-100 rounded-xl flex items-center justify-center flex-shrink-0">
+                                <iconify-icon icon="lucide:credit-card" class="text-purple-600"></iconify-icon>
+                            </div>
+                            <div>
+                                <div class="text-sm font-semibold text-slate-800">Payment Options</div>
+                                <div class="text-xs text-slate-400 mt-1">Cash, UPI, Google Pay, PhonePe accepted.</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- WhatsApp Button -->
+                    <a href="https://wa.me/919876543210?text=Hi%20Dr.%20Thanveer%2C%20I%20would%20like%20to%20book%20an%20appointment." target="_blank" rel="noopener"
+                       class="mt-8 inline-flex items-center gap-3 bg-green-500 text-white font-semibold px-6 py-3.5 rounded-full hover:bg-green-600 hover:-translate-y-0.5 transition-all shadow-lg shadow-green-500/25 whatsapp-pulse text-sm">
+                        <iconify-icon icon="lucide:message-circle" class="text-xl"></iconify-icon>
+                        Book via WhatsApp
+                    </a>
+                </div>
+
+                <!-- Right: Form -->
+                <div class="fade-up">
+                    <div class="bg-slate-50 rounded-3xl p-6 sm:p-8 border border-slate-100 shadow-sm">
+                        <h3 class="text-xl font-bold text-slate-800 mb-1">Appointment Form</h3>
+                        <p class="text-xs text-slate-400 mb-6">We'll confirm your appointment via phone or message.</p>
+
+                        <!--
+                            FORM HANDLING:
+                            Replace the action URL below with your Formspree endpoint.
+                            Example: action="https://formspree.io/f/YOUR_FORM_ID"
+                            Or use Netlify Forms by adding netlify attribute.
+                        -->
+                        <form action="https://formspree.io/f/YOUR_FORM_ID" method="POST" id="appointmentForm" class="space-y-5">
+
+                            <!-- Name -->
+                            <div>
+                                <label for="name" class="block text-xs font-semibold text-slate-600 mb-2">Full Name *</label>
+                                <input type="text" id="name" name="name" required placeholder="Enter your full name"
+                                    class="w-full bg-white border border-slate-200 rounded-xl px-4 py-3 text-sm text-slate-800 placeholder-slate-300 focus:outline-none focus:ring-2 focus:ring-primary-500/20 focus:border-primary-400 transition-all">
+                            </div>
+
+                            <!-- Phone -->
+                            <div>
+                                <label for="phone" class="block text-xs font-semibold text-slate-600 mb-2">Phone Number *</label>
+                                <input type="tel" id="phone" name="phone" required placeholder="+91 98765 43210"
+                                    class="w-full bg-white border border-slate-200 rounded-xl px-4 py-3 text-sm text-slate-800 placeholder-slate-300 focus:outline-none focus:ring-2 focus:ring-primary-500/20 focus:border-primary-400 transition-all">
+                            </div>
+
+                            <!-- Date -->
+                            <div>
+                                <label for="date" class="block text-xs font-semibold text-slate-600 mb-2">Preferred Date *</label>
+                                <input type="date" id="date" name="date" required
+                                    class="w-full bg-white border border-slate-200 rounded-xl px-4 py-3 text-sm text-slate-800 placeholder-slate-300 focus:outline-none focus:ring-2 focus:ring-primary-500/20 focus:border-primary-400 transition-all">
+                            </div>
+
+                            <!-- Message -->
+                            <div>
+                                <label for="message" class="block text-xs font-semibold text-slate-600 mb-2">Message (Optional)</label>
+                                <textarea id="message" name="message" rows="3" placeholder="Briefly describe your concern..."
+                                    class="w-full bg-white border border-slate-200 rounded-xl px-4 py-3 text-sm text-slate-800 placeholder-slate-300 focus:outline-none focus:ring-2 focus:ring-primary-500/20 focus:border-primary-400 transition-all resize-none"></textarea>
+                            </div>
+
+                            <!-- Submit -->
+                            <button type="submit" id="submitBtn"
+                                class="w-full bg-primary-600 text-white font-semibold py-3.5 rounded-full hover:bg-primary-700 hover:-translate-y-0.5 transition-all shadow-lg shadow-primary-600/25 text-sm flex items-center justify-center gap-2">
+                                <iconify-icon icon="lucide:send" class="text-base"></iconify-icon>
+                                Submit Appointment
+                            </button>
+                        </form>
+
+                        <!-- Success Message (hidden by default) -->
+                        <div id="successMsg" class="hidden mt-5 bg-accent-50 border border-accent-200 rounded-xl p-4 text-center">
+                            <iconify-icon icon="lucide:check-circle" class="text-accent-500 text-3xl"></iconify-icon>
+                            <p class="text-sm font-semibold text-accent-700 mt-2">Appointment Request Sent!</p>
+                            <p class="text-xs text-accent-600 mt-1">We'll contact you shortly to confirm.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+    <!-- ===== TESTIMONIALS ===== -->
+    <section id="testimonials" class="py-20 md:py-28 bg-slate-50">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6">
+
+            <!-- Section Header -->
+            <div class="text-center max-w-2xl mx-auto mb-14 fade-up">
+                <div class="inline-flex items-center gap-2 text-primary-600 text-xs font-bold uppercase tracking-widest mb-4">
+                    <span class="w-8 h-px bg-primary-400"></span>
+                    Patient Stories
+                    <span class="w-8 h-px bg-primary-400"></span>
+                </div>
+                <h2 class="text-3xl sm:text-4xl font-bold text-slate-900 tracking-tight">What Our Patients Say</h2>
+                <p class="mt-4 text-slate-500 leading-relaxed">Real experiences from patients who trust Thans Clinic for their healthcare needs.</p>
+            </div>
+
+            <!-- Testimonial Cards -->
+            <div class="grid md:grid-cols-3 gap-6 lg:gap-8">
+
+                <!-- Testimonial 1 -->
+                <div class="fade-up card-lift bg-white rounded-2xl p-7 border border-slate-100 shadow-sm relative quote-mark">
+                    <div class="flex items-center gap-1 mb-4 pt-4">
+                        <iconify-icon icon="lucide:star" class="text-yellow-400 text-sm"></iconify-icon>
+                        <iconify-icon icon="lucide:star" class="text-yellow-400 text-sm"></iconify-icon>
+                        <iconify-icon icon="lucide:star" class="text-yellow-400 text-sm"></iconify-icon>
+                        <iconify-icon icon="lucide:star" class="text-yellow-400 text-sm"></iconify-icon>
+                        <iconify-icon icon="lucide:star" class="text-yellow-400 text-sm"></iconify-icon>
+                    </div>
+                    <p class="text-sm text-slate-500 leading-relaxed mb-6">
+                        "I've been visiting Dr. Thanveer for my diabetes management for over 3 years now. He takes the time to explain everything and genuinely cares about my progress. My sugar levels have been consistently well-controlled since I started treatment here."
+                    </p>
+                    <div class="flex items-center gap-3 pt-4 border-t border-slate-100">
+                        <div class="w-10 h-10 bg-primary-100 rounded-full flex items-center justify-center">
+                            <span class="text-primary-700 font-bold text-sm">RK</span>
+                        </div>
+                        <div>
+                            <div class="text-sm font-semibold text-slate-800">Rajesh Kumar</div>
+                            <div class="text-xs text-slate-400">Diabetes Patient</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Testimonial 2 -->
+                <div class="fade-up card-lift bg-white rounded-2xl p-7 border border-slate-100 shadow-sm relative quote-mark" style="transition-delay: 0.1s;">
+                    <div class="flex items-center gap-1 mb-4 pt-4">
+                        <iconify-icon icon="lucide:star" class="text-yellow-400 text-sm"></iconify-icon>
+                        <iconify-icon icon="lucide:star" class="text-yellow-400 text-sm"></iconify-icon>
+                        <iconify-icon icon="lucide:star" class="text-yellow-400 text-sm"></iconify-icon>
+                        <iconify-icon icon="lucide:star" class="text-yellow-400 text-sm"></iconify-icon>
+                        <iconify-icon icon="lucide:star" class="text-yellow-400 text-sm"></iconify-icon>
+                    </div>
+                    <p class="text-sm text-slate-500 leading-relaxed mb-6">
+                        "Dr. Thanveer is very patient and thorough. I brought my entire family for a health checkup and he handled each consultation with such care. The clinic is clean, well-maintained, and the waiting time is minimal. Highly recommended!"
+                    </p>
+                    <div class="flex items-center gap-3 pt-4 border-t border-slate-100">
+                        <div class="w-10 h-10 bg-accent-100 rounded-full flex items-center justify-center">
+                            <span class="text-accent-700 font-bold text-sm">PS</span>
+                        </div>
+                        <div>
+                            <div class="text-sm font-semibold text-slate-800">Priya Shankar</div>
+                            <div class="text-xs text-slate-400">Family Checkup</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Testimonial 3 -->
+                <div class="fade-up card-lift bg-white rounded-2xl p-7 border border-slate-100 shadow-sm relative quote-mark" style="transition-delay: 0.2s;">
+                    <div class="flex items-center gap-1 mb-4 pt-4">
+                        <iconify-icon icon="lucide:star" class="text-yellow-400 text-sm"></iconify-icon>
+                        <iconify-icon icon="lucide:star" class="text-yellow-400 text-sm"></iconify-icon>
+                        <iconify-icon icon="lucide:star" class="text-yellow-400 text-sm"></iconify-icon>
+                        <iconify-icon icon="lucide:star" class="text-yellow-400 text-sm"></iconify-icon>
+                        <iconify-icon icon="lucide:star" class="text-yellow-400 text-sm"></iconify-icon>
+                    </div>
+                    <p class="text-sm text-slate-500 leading-relaxed mb-6">
+                        "I had been suffering from chronic fatigue and couldn't figure out why. Dr. Thanveer ran the right tests, identified a vitamin deficiency and thyroid issue, and put me on a treatment plan. I feel like a new person now. Thank you, doctor!"
+                    </p>
+                    <div class="flex items-center gap-3 pt-4 border-t border-slate-100">
+                        <div class="w-10 h-10 bg-purple-100 rounded-full flex items-center justify-center">
+                            <span class="text-purple-700 font-bold text-sm">AM</span>
+                        </div>
+                        <div>
+                            <div class="text-sm font-semibold text-slate-800">Anand Murugan</div>
+                            <div class="text-xs text-slate-400">General Consultation</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+    <!-- ===== CONTACT SECTION ===== -->
+    <section id="contact" class="py-20 md:py-28 bg-white">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6">
+
+            <!-- Section Header -->
+            <div class="text-center max-w-2xl mx-auto mb-14 fade-up">
+                <div class="inline-flex items-center gap-2 text-primary-600 text-xs font-bold uppercase tracking-widest mb-4">
+                    <span class="w-8 h-px bg-primary-400"></span>
+                    Get in Touch
+                    <span class="w-8 h-px bg-primary-400"></span>
+                </div>
+                <h2 class="text-3xl sm:text-4xl font-bold text-slate-900 tracking-tight">Contact Us</h2>
+                <p class="mt-4 text-slate-500 leading-relaxed">Visit us at our clinic or reach out through any of the channels below.</p>
+            </div>
+
+            <div class="grid lg:grid-cols-2 gap-10 lg:gap-14">
+
+                <!-- Contact Info -->
+                <div class="fade-up space-y-6">
+                    <!-- Address -->
+                    <div class="flex items-start gap-4">
+                        <div class="w-12 h-12 bg-primary-50 rounded-2xl flex items-center justify-center flex-shrink-0">
+                            <iconify-icon icon="lucide:map-pin" class="text-primary-600 text-xl"></iconify-icon>
+                        </div>
+                        <div>
+                            <div class="text-sm font-semibold text-slate-800 mb-1">Clinic Address</div>
+                            <div class="text-sm text-slate-500 leading-relaxed">
+                                No. 42, Anna Nagar Main Road,<br>
+                                Near KFC Signal, Anna Nagar,<br>
+                                Chennai - 600 040, Tamil Nadu
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Phone -->
+                    <div class="flex items-start gap-4">
+                        <div class="w-12 h-12 bg-accent-50 rounded-2xl flex items-center justify-center flex-shrink-0">
+                            <iconify-icon icon="lucide:phone" class="text-accent-600 text-xl"></iconify-icon>
+                        </div>
+                        <div>
+                            <div class="text-sm font-semibold text-slate-800 mb-1">Phone</div>
+                            <a href="tel:+919876543210" class="text-sm text-primary-600 hover:underline">+91 98765 43210</a>
+                            <div class="text-xs text-slate-400 mt-0.5">Available during clinic hours</div>
+                        </div>
+                    </div>
+
+                    <!-- Email -->
+                    <div class="flex items-start gap-4">
+                        <div class="w-12 h-12 bg-purple-50 rounded-2xl flex items-center justify-center flex-shrink-0">
+                            <iconify-icon icon="lucide:mail" class="text-purple-600 text-xl"></iconify-icon>
+                        </div>
+                        <div>
+                            <div class="text-sm font-semibold text-slate-800 mb-1">Email</div>
+                            <a href="mailto:hello@thansclinic.com" class="text-sm text-primary-600 hover:underline">hello@thansclinic.com</a>
+                        </div>
+                    </div>
+
+                    <!-- Social Links -->
+                    <div class="pt-4">
+                        <div class="text-sm font-semibold text-slate-800 mb-3">Follow Us</div>
+                        <div class="flex items-center gap-3">
+                            <a href="#" class="w-10 h-10 bg-slate-100 rounded-xl flex items-center justify-center text-slate-500 hover:bg-primary-50 hover:text-primary-600 transition-colors" aria-label="Facebook">
+                                <iconify-icon icon="lucide:facebook" class="text-lg"></iconify-icon>
+                            </a>
+                            <a href="#" class="w-10 h-10 bg-slate-100 rounded-xl flex items-center justify-center text-slate-500 hover:bg-primary-50 hover:text-primary-600 transition-colors" aria-label="Instagram">
+                                <iconify-icon icon="lucide:instagram" class="text-lg"></iconify-icon>
+                            </a>
+                            <a href="#" class="w-10 h-10 bg-slate-100 rounded-xl flex items-center justify-center text-slate-500 hover:bg-primary-50 hover:text-primary-600 transition-colors" aria-label="YouTube">
+                                <iconify-icon icon="lucide:youtube" class="text-lg"></iconify-icon>
+                            </a>
+                            <a href="https://wa.me/919876543210" target="_blank" class="w-10 h-10 bg-slate-100 rounded-xl flex items-center justify-center text-slate-500 hover:bg-green-50 hover:text-green-600 transition-colors" aria-label="WhatsApp">
+                                <iconify-icon icon="lucide:message-circle" class="text-lg"></iconify-icon>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Google Map -->
+                <div class="fade-up">
+                    <div class="rounded-2xl overflow-hidden border border-slate-200 shadow-sm h-full min-h-[320px] lg:min-h-0">
+                        <iframe
+                            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3886.7379548889896!2d80.2100!3d13.0827!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zMTPCsDA0JzU3LjciTiA4MMKwMTInMzYuMCJF!5e0!3m2!1sen!2sin!4v1700000000000!5m2!1sen!2sin"
+                            width="100%" height="100%" style="border:0; min-height: 320px;" allowfullscreen="" loading="lazy"
+                            referrerpolicy="no-referrer-when-downgrade"
+                            title="Thans Clinic Location">
+                        </iframe>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+    <!-- ===== FOOTER ===== -->
+    <footer class="bg-slate-900 text-slate-400">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 py-14">
+            <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-10 lg:gap-8">
+
+                <!-- Brand -->
+                <div class="sm:col-span-2 lg:col-span-1">
+                    <a href="#home" class="flex items-center gap-2 mb-4">
+                        <div class="w-9 h-9 bg-primary-600 rounded-xl flex items-center justify-center">
+                            <iconify-icon icon="lucide:heart-pulse" class="text-white text-lg"></iconify-icon>
+                        </div>
+                        <span class="text-xl font-bold text-white">Thans Clinic</span>
+                    </a>
+                    <p class="text-sm leading-relaxed max-w-xs">
+                        Providing compassionate, evidence-based healthcare in Chennai for over 10 years. Your health is our priority.
+                    </p>
+                    <div class="flex items-center gap-3 mt-5">
+                        <a href="#" class="w-9 h-9 bg-slate-800 rounded-lg flex items-center justify-center hover:bg-primary-600 transition-colors" aria-label="Facebook">
+                            <iconify-icon icon="lucide:facebook" class="text-sm"></iconify-icon>
+                        </a>
+                        <a href="#" class="w-9 h-9 bg-slate-800 rounded-lg flex items-center justify-center hover:bg-primary-600 transition-colors" aria-label="Instagram">
+                            <iconify-icon icon="lucide:instagram" class="text-sm"></iconify-icon>
+                        </a>
+                        <a href="#" class="w-9 h-9 bg-slate-800 rounded-lg flex items-center justify-center hover:bg-primary-600 transition-colors" aria-label="YouTube">
+                            <iconify-icon icon="lucide:youtube" class="text-sm"></iconify-icon>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Quick Links -->
+                <div>
+                    <h4 class="text-white font-semibold text-sm mb-4">Quick Links</h4>
+                    <ul class="space-y-3">
+                        <li><a href="#home" class="text-sm hover:text-white transition-colors">Home</a></li>
+                        <li><a href="#about" class="text-sm hover:text-white transition-colors">About Doctor</a></li>
+                        <li><a href="#services" class="text-sm hover:text-white transition-colors">Services</a></li>
+                        <li><a href="#testimonials" class="text-sm hover:text-white transition-colors">Testimonials</a></li>
+                        <li><a href="#contact" class="text-sm hover:text-white transition-colors">Contact</a></li>
+                    </ul>
+                </div>
+
+                <!-- Services -->
+                <div>
+                    <h4 class="text-white font-semibold text-sm mb-4">Services</h4>
+                    <ul class="space-y-3">
+                        <li><a href="#services" class="text-sm hover:text-white transition-colors">General Consultation</a></li>
+                        <li><a href="#services" class="text-sm hover:text-white transition-colors">Diabetes Care</a></li>
+                        <li><a href="#services" class="text-sm hover:text-white transition-colors">Health Checkups</a></li>
+                        <li><a href="#services" class="text-sm hover:text-white transition-colors">BP Management</a></li>
+                        <li><a href="#services" class="text-sm hover:text-white transition-colors">Vaccinations</a></li>
+                    </ul>
+                </div>
+
+                <!-- Contact Info -->
+                <div>
+                    <h4 class="text-white font-semibold text-sm mb-4">Contact</h4>
+                    <ul class="space-y-3">
+                        <li class="flex items-start gap-2 text-sm">
+                            <iconify-icon icon="lucide:map-pin" class="text-base mt-0.5 flex-shrink-0 text-slate-500"></iconify-icon>
+                            Anna Nagar, Chennai - 600 040
+                        </li>
+                        <li class="flex items-center gap-2 text-sm">
+                            <iconify-icon icon="lucide:phone" class="text-base flex-shrink-0 text-slate-500"></iconify-icon>
+                            <a href="tel:+919876543210" class="hover:text-white transition-colors">+91 98765 43210</a>
+                        </li>
+                        <li class="flex items-center gap-2 text-sm">
+                            <iconify-icon icon="lucide:mail" class="text-base flex-shrink-0 text-slate-500"></iconify-icon>
+                            <a href="mailto:hello@thansclinic.com" class="hover:text-white transition-colors">hello@thansclinic.com</a>
+                        </li>
+                        <li class="flex items-center gap-2 text-sm">
+                            <iconify-icon icon="lucide:clock" class="text-base flex-shrink-0 text-slate-500"></iconify-icon>
+                            Mon–Sat: 9AM–8PM
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Bottom Bar -->
+            <div class="mt-12 pt-8 border-t border-slate-800 flex flex-col sm:flex-row items-center justify-between gap-4">
+                <p class="text-xs text-slate-500">© 2025 Thans Clinic. All rights reserved.</p>
+                <p class="text-xs text-slate-600">Designed with <iconify-icon icon="lucide:heart" class="text-red-400 text-xs align-middle"></iconify-icon> for better healthcare</p>
+            </div>
+        </div>
+    </footer>
+
+
+    <!-- ===== FLOATING WhatsApp BUTTON ===== -->
+    <a href="https://wa.me/919876543210?text=Hi%20Dr.%20Thanveer%2C%20I%20would%20like%20to%20book%20an%20appointment."
+       target="_blank" rel="noopener"
+       class="fixed bottom-6 right-6 z-50 w-14 h-14 bg-green-500 rounded-full flex items-center justify-center shadow-lg shadow-green-500/30 hover:bg-green-600 hover:scale-110 transition-all whatsapp-pulse"
+       aria-label="Chat on WhatsApp">
+        <iconify-icon icon="lucide:message-circle" class="text-white text-2xl"></iconify-icon>
+    </a>
+
+
+    <!-- ===== JAVASCRIPT ===== -->
+    <script>
+        // --- Sticky Navbar Background on Scroll ---
+        const navbar = document.getElementById('navbar');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 50) {
+                navbar.classList.add('nav-scrolled');
+            } else {
+                navbar.classList.remove('nav-scrolled');
+            }
+        });
+
+        // --- Mobile Menu Toggle ---
+        const menuBtn = document.getElementById('menuBtn');
+        const mobileMenu = document.getElementById('mobileMenu');
+        const menuIcon = document.getElementById('menuIcon');
+        let menuOpen = false;
+
+        menuBtn.addEventListener('click', () => {
+            menuOpen = !menuOpen;
+            mobileMenu.classList.toggle('open');
+            menuIcon.setAttribute('icon', menuOpen ? 'lucide:x' : 'lucide:menu');
+        });
+
+        // Close mobile menu when a link is clicked
+        document.querySelectorAll('.mobile-link').forEach(link => {
+            link.addEventListener('click', () => {
+                menuOpen = false;
+                mobileMenu.classList.remove('open');
+                menuIcon.setAttribute('icon', 'lucide:menu');
+            });
+        });
+
+        // --- Fade-in on Scroll (Intersection Observer) ---
+        const fadeElements = document.querySelectorAll('.fade-up');
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, {
+            threshold: 0.15,
+            rootMargin: '0px 0px -40px 0px'
+        });
+
+        fadeElements.forEach(el => observer.observe(el));
+
+        // --- Appointment Form Handling ---
+        const form = document.getElementById('appointmentForm');
+        const submitBtn = document.getElementById('submitBtn');
+        const successMsg = document.getElementById('successMsg');
+
+        // Set minimum date to today
+        const dateInput = document.getElementById('date');
+        const today = new Date().toISOString().split('T')[0];
+        dateInput.setAttribute('min', today);
+
+        form.addEventListener('submit', function(e) {
+            e.preventDefault();
+
+            // Show loading state
+            const originalContent = submitBtn.innerHTML;
+            submitBtn.innerHTML = '<iconify-icon icon="lucide:loader-2" class="text-base animate-spin"></iconify-icon> Sending...';
+            submitBtn.disabled = true;
+            submitBtn.classList.add('opacity-70');
+
+            // Simulate form submission (replace with actual Formspree/Netlify handling)
+            // When using Formspree, remove the setTimeout and let the form submit normally.
+            setTimeout(() => {
+                form.style.display = 'none';
+                successMsg.classList.remove('hidden');
+
+                // Reset after 5 seconds
+                setTimeout(() => {
+                    form.style.display = 'block';
+                    successMsg.classList.add('hidden');
+                    form.reset();
+                    submitBtn.innerHTML = originalContent;
+                    submitBtn.disabled = false;
+                    submitBtn.classList.remove('opacity-70');
+                }, 5000);
+            }, 1500);
+        });
+
+        /*
+         * NOTE ON FORM SUBMISSION:
+         * =========================
+         * This form currently uses a simulated submission for demo purposes.
+         *
+         * TO MAKE IT WORK FOR REAL:
+         *
+         * Option 1 — Formspree (easiest):
+         *   1. Go to https://formspree.io
+         *   2. Create a free form and get your endpoint URL
+         *   3. Replace "YOUR_FORM_ID" in the form action above
+         *   4. Remove the setTimeout simulation and let form.submit() work normally
+         *
+         * Option 2 — Netlify Forms:
+         *   1. Add `netlify` attribute to the <form> tag
+         *   2. Optionally add `data-netlify="true"` and a hidden honeypot field
+         *   3. Deploy to Netlify — forms work automatically
+         *
+         * Option 3 — WhatsApp only:
+         *   Remove the form entirely and keep only the WhatsApp booking button.
+         */
+    </script>
+
+</body>
+</html>
