@@ -97,6 +97,21 @@
             box-shadow: 0 20px 40px -12px rgba(37, 99, 235, 0.15);
         }
 
+        /* Watermark */
+        .watermark {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%) rotate(-45deg);
+            font-size: 4rem;
+            font-weight: 600;
+            color: rgba(0, 0, 0, 0.08);
+            white-space: nowrap;
+            pointer-events: none;
+            z-index: 1;
+            letter-spacing: 2px;
+        }
+
         /* Nav background on scroll */
         .nav-scrolled {
             background: rgba(255, 255, 255, 0.95) !important;
@@ -130,6 +145,9 @@
 </head>
 
 <body class="font-sans text-slate-700 bg-white antialiased">
+
+    <!-- Watermark -->
+    <div class="watermark">Demo by Inevit digital solutions</div>
 
     <!-- ===== NAVBAR ===== -->
     <nav id="navbar" class="fixed top-0 left-0 right-0 z-50 transition-all duration-300 bg-transparent">
